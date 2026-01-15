@@ -11,16 +11,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const webhookUrl = process.env.N8N_WEBHOOK_URL;
-    if (!webhookUrl) {
-      console.error("N8N_WEBHOOK_URL not configured");
-      return NextResponse.json(
-        { error: "Server configuration error" },
-        { status: 500 }
-      );
-    }
-
-    const response = await fetch(webhookUrl, {
+    const response = await fetch("https://nateherk.app.n8n.cloud/webhook/fitness-coach", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message, sessionId }),
